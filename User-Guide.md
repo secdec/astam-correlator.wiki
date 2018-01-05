@@ -91,6 +91,6 @@ Change the settings as desired and click Save to finish configuration.
 ## Shared Features
 
 Being a derivative of Denim Groups' ThreadFix software, various features have carried over. These
-include:
+are:
 
-*Remote Providers* - 
+*Remote Providers* - https://github.com/denimgroup/threadfix/wiki/Remote-Providers
