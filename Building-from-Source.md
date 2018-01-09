@@ -6,6 +6,8 @@ Before beginning, make sure you have installed the following software:
 
 Follow the steps described in the [[Installation Guide|Installation Guide]] excluding the deployment instructions if Tomcat or MySQL haven't been configured.
 
+**The following instructions are intended for Ubuntu 16.04 LTS. Other development platforms will require different steps but the final configuration should be the same.**
+
 ## JetBrains IntelliJ IDEA
 
 ASTAM Correlator can be built with any edition of IntelliJ but requires Ultimate edition to deploy and debug the web interface. IntelliJ Community edition can be used if only building the plugins.
