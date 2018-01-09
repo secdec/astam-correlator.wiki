@@ -12,6 +12,13 @@ You will be presented with a sign-in page. The credentials for the built-in admi
 After signing in you will be asked to add a Team. Before adding an application for scanning, we
  must create a team that owns the application. Enter the name of your team and click "Add Team".
 
+A project is owned by a team; however, users are not assigned to a team or a project. Users simply provide access to the interface, while Teams allow you to organize your projects as necessary.
+
+#### Create Users
+While signed in as an administrator, click the Settings gear in the top right and select Administration -> Users.
+
+You will be brought to the _Manage Users_ page. Users can be created, deleted, and edited within this page. Click _Create User_ and complete the following form to create a new user.
+
 ### Configure an Application
 
 Click _Add Application_ on the team directory to assign an application to your team. This will display
@@ -41,7 +48,7 @@ option.
 - `Source Code Revision` - The ID of the commit to use when pulling from the given repository. If blank, the latest commit will always be used
 - `Source Code User Name` - The username to use when authenticating against the remote repository
 - `Source Code Password` - The password to use when authenticating against the remote repository
-- `Source Code Folder` - The path to the copy of the source code, on the server running ThreadFix. Repository information can be ignored if a copy is available on the ThreadFix server and this path is defined
+- `Source Code Folder` - The path to the copy of the source code on the server running ThreadFix. Repository information can be ignored if a copy is available on the ThreadFix server and this path is defined
 
 `Disable Vulnerability Merging` - Prevents the ASTAM Correlator from merging SAST and DAST scans for the given project
 
@@ -61,12 +68,11 @@ The supported scan formats match those of the original ThreadFix software:
 - https://github.com/denimgroup/threadfix/wiki/Static-Scanners
 - https://github.com/denimgroup/threadfix/wiki/Dynamic-Scanners
 
-Click OK, and the webpage will display a loading dialog. The import process may take a while depending on the size of the codebase, the number of imported vulnerabilities, and whether or not the application source needs to be pulled from a Git repository. Once imported, the page will update and display
-all of the imported vulnerabilities, organized by type and severity.
+Click OK, and the webpage will display a loading dialog. The import process may take a while depending on the size of the codebase, the number of imported vulnerabilities, and whether or not the application source needs to be pulled from a Git repository. Once imported, the page will update and display all of the imported vulnerabilities, organized by type and severity.
 
 These entries can be expanded to display the available information regarding the vulnerabilities. This may include
 the vulnerable URL, source code file, and query parameters. Scan findings that have been merged will
-display both a URL and a path to the source code. Unmerged scans will display only one or the other.
+display both a URL and a path to the source code that generated a vulnerable response. Unmerged scans will display only one or the other.
 
 Any number of scans may be uploaded for the same application. The ASTAM Correlator will automatically merge
 duplicate vulnerabilities and combine their available information to provide a more detailed view into the
@@ -105,3 +111,11 @@ are:
 | Sonar Plugin           | https://github.com/denimgroup/threadfix/wiki/Sonar-Plugin             |                               |
 | OWASP ZAP Plugin       | https://github.com/denimgroup/threadfix/wiki/Zap-Plugin               |                               |
 | Burp Plugin            | https://github.com/denimgroup/threadfix/wiki/Burp-Plugin              |                               |
+
+
+### Troubleshooting
+Errors that occur while interfacing with the web interface can be found in the _Errors_ page available to administrators.
+
+While logged in as an administrator, click the Settings gear in the top right and select _Error Messages_. Error logs output by the ASTAM Correlator can be viewed here.
+
+If the error log does not provide enough information or an error occurs before the web interface is available, you can manually inspect the log file using `tail /opt/tomcat/logs/astam.log`.
