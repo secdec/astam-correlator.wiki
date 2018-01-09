@@ -1,6 +1,6 @@
 ### After installation and starting Tomcat
 Open your browser of choice and navigate to `http://localhost:8080/threadfix`
-(port may change depending on your configuration). Your browser will display a a warning screen
+(port and endpoint may change depending on your configuration). Your browser will display a a warning screen
 about the SSL certificate. ThreadFix generates a unique self-signed SSL certificate when it first
 starts up. You need to add the certificate to your list of trusted certificates to continue.
 
