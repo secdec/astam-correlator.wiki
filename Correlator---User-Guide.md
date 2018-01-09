@@ -118,4 +118,4 @@ Errors that occur while interfacing with the web interface can be found in the _
 
 While logged in, click the Settings gear in the top right and select _Error Messages_. Error logs output by the ASTAM Correlator can be viewed here.
 
-If the error log does not provide enough information or an error occurs before the web interface is available, you can manually inspect the log file using `tail /opt/tomcat/logs/astam.log`.
+If the error log does not provide enough information or an error occurs before the web interface is available, you can manually inspect the complete log file using `tail /opt/tomcat/logs/astam.log` on the hosting server.
