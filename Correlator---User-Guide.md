@@ -114,8 +114,8 @@ are:
 
 
 ### Troubleshooting
-Errors that occur while interfacing with the web interface can be found in the _Errors_ page available to administrators.
+Errors that occur while interfacing with the web interface can be found in the _Errors_ page available to all users.
 
-While logged in as an administrator, click the Settings gear in the top right and select _Error Messages_. Error logs output by the ASTAM Correlator can be viewed here.
+While logged in, click the Settings gear in the top right and select _Error Messages_. Error logs output by the ASTAM Correlator can be viewed here.
 
 If the error log does not provide enough information or an error occurs before the web interface is available, you can manually inspect the log file using `tail /opt/tomcat/logs/astam.log`.
