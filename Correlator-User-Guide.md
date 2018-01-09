@@ -19,6 +19,8 @@ While signed in as an administrator, click the Settings gear in the top right an
 
 You will be brought to the _Manage Users_ page. Users can be created, deleted, and edited within this page. Click _Create User_ and complete the following form to create a new user.
 
+**All registered users have administrative privileges.**
+
 ### Configure an Application
 
 Click _Add Application_ on the team directory to assign an application to your team. This will display
