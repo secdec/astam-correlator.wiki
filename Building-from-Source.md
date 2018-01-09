@@ -4,7 +4,7 @@ Before beginning, make sure you have installed the following software:
 - Tomcat 7 (If developing the web interface)
 - MySQL Server (If building the web interface)
 
-Follow the steps described in the [[Installation Guide|Installation Guide]] excluding the deployment instructions if Tomcat or MySQL haven't been configured.
+Follow the steps described in the [[Correlator Installation Guide|Correlator Installation Guide]] excluding the deployment instructions if Tomcat or MySQL haven't been configured.
 
 **The following instructions are intended for Ubuntu 16.04 LTS. Other development platforms will require different steps but the final configuration should be the same.**
 
