@@ -1,5 +1,5 @@
-The ASTAM Correlator Wiki provides instructions on:
+The ASTAM Correlator Wiki provides:
 
-- Installation of ASTAM Correlator within Tomcat
-- Usage of ASTAM Correlator interface
-- Building the web application
+- [[Building from Source|Building from Source]]
+- [[Correlator Installation Guide|Correlator Installation Guide]]
+- [[Correlator User Guide|Correlator User Guide]]
