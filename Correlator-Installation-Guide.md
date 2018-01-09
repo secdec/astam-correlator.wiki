@@ -1,7 +1,5 @@
 Both Linux and Windows hosts are supported. Installation mostly follows the original ThreadFix install guide.
 
-A pre-built WAR of the ASTAM Correlator can be found in the root of this repository.
-
 ThreadFix wiki: https://github.com/denimgroup/threadfix/wiki
 
 Installation guides:
