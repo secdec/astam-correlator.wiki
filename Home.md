@@ -25,8 +25,6 @@ The following frameworks are supported by the Correlator route detection process
 - Spring MVC
 - JSP
 
------
-
 # Contributors
 
 This project is a modification of Denim Group's software ThreadFix, Community Edition, which provides the Hybrid
