@@ -13,7 +13,7 @@ Installation guides:
 Follow all steps in either guide linked above. These differences are in comparison to the Ubuntu
 installation guide. Ubuntu 16.04 LTS was used for this guide.
 
-1. Ignore the `Setup init script` section under `Install and Configure Tomcat 7`.
+1. **Ignore the `Setup init script` section under `Install and Configure Tomcat 7`.**
 
 Instead, create a systemd service file: `sudo nano /etc/systemd/system/tomcat.service`
 
@@ -46,27 +46,27 @@ Enter the following contents into the service file and save:
     [Install]
     WantedBy=multi-user.target
     
-2. After extracting Tomcat, the tomcat user must be given access and ownership over the `/opt/tomcat` directory.
+2. **After extracting Tomcat, the tomcat user must be given access and ownership over the `/opt/tomcat` directory.**
 
         sudo chown -R tomcat:tomcat /opt/tomcat
         sudo chgrp -R tomcat /opt/tomcat
 
-2. Before the step _Installing ThreadFix_, create a scratch directory for the ASTAM Correlator:
+2. **Before the step _Installing ThreadFix_, create a scratch directory for the ASTAM Correlator:**
 
         sudo mkdir /etc/threadfix
         sudo mkdir /etc/threadfix/scratch
         sudo chown -R tomcat:tomcat /etc/threadfix
         sudo chgrp -R tomcat /etc/threadfix
 
-3. The first step of the _Installing ThreadFix_ section should be ignored.
+3. **The first step of the _Installing ThreadFix_ section should be ignored.**
 Instead of unzipping a ThreadFix zip file, copy the provided WAR file into `/opt/tomcat/webapps`. Rename the WAR file
  to 'threadfix', or whatever is appropriate. This name will determine the endpoint that ASTAM Correlator
  will be available at. Follow the _Update Permissions_ step and start `Tomcat` so that the WAR is
  extracted. Stop `Tomcat` once extracted. The Correlator WAR can be extracted manually to `/opt/tomcat/webapps` instead of running Tomcat, if desired. The remaining steps are the same.
 
-4. The section _ThreadFix init Script_ can be ignored.
+4. **The section _ThreadFix init Script_ can be ignored.**
 
-5. *Before running ThreadFix* and after completing the `Database Configuration` step:
+5. **_Before running ThreadFix_ and after completing the `Database Configuration` step:**
 
 Modify the file `/opt/tomcat/threadfix*/WEB-INF/classes/jdbc.properties` and change the parameter
 `hibernate.hbm2ddl.auto=update`. Its value must be changed to `create` upon the first run. Start Tomcat
