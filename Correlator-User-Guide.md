@@ -26,13 +26,13 @@ You will be brought to the _Manage Users_ page. Users can be created, deleted, a
 Click _Add Application_ on the team directory to assign an application to your team. This will display
 a popup with various fields to enter. The required fields are:
 
-`Name` - Name of the application to be displayed in the web interface
+#### `Name` - Name of the application to be displayed in the web interface
 
-`Team` - The team assigned to this application
+#### `Team` - The team assigned to this application
 
-`Criticality` - The importance of an application compared to other applications registered with the correlator, used for organization by the user
+#### `Criticality` - The importance of an application compared to other applications registered with the correlator, used for organization by the user
 
-`Application Type` - The web framework used by the application to be added. These options are:
+#### `Application Type` - The web framework used by the application to be added. These options are:
 - `None` - Unrecognized framework, scan merging will not be performed
 - `Detect` - Attempt to auto-detect the framework type of the application
 - `JSP`
@@ -43,16 +43,27 @@ a popup with various fields to enter. The required fields are:
 - `DOT_NET_WEB_FORMS`
 - `PYTHON` (Django framework)
 
-`Source Code Information` - Click this link to display more options. *This must be filled out in order to correlate static and dynamic scans*
+#### `Source Code Information` - Click this link to display more options. *This must be filled out in order to correlate static and dynamic scans*
+
+You can specify the code location on local disk or you can provide the repository to pull the code from. The following behavior can be expected depending on this configuration:
+
+Only defining local code path - The code on that path will be used as the source code for the project. Updating with the latest code requires updating the code at that path.
+Only defining repository information - A temporary copy of the repository will be cloned upon save and upon scanning.
+Defining local code path _and_ repository - The local code path will be ignored.
+
+Specifying a _local code path_ and _repository type_ (Git, SVN) without repository information will cause the local code path to be used, but the Correlator will attempt to pull the repository upon each scan. Since no remote or credentials are available, the pull will fail after a timeout. This will lengthen scan import times.
+
 - `Source Code Repository Type` - Specify the SCM type of your application
 - `Source Code URL` - A link to the remote repository containing your source code. This will automatically be pulled when a scan is uploaded
-- `Source Code Branch` - The branch of the remote repository to pull from
+- `Source Code Branch` - The branch of the remote repository to pull from. If blank, `master` will always be used
 - `Source Code Revision` - The ID of the commit to use when pulling from the given repository. If blank, the latest commit will always be used
 - `Source Code User Name` - The username to use when authenticating against the remote repository
 - `Source Code Password` - The password to use when authenticating against the remote repository
 - `Source Code Folder` - The path to the copy of the source code on the server running ThreadFix. Repository information can be ignored if a copy is available on the ThreadFix server and this path is defined
 
-`Disable Vulnerability Merging` - Prevents the ASTAM Correlator from merging SAST and DAST scans for the given project
+#### `Disable Vulnerability Merging` - Prevents the ASTAM Correlator from merging SAST and DAST scans for the given project
+
+-----
 
 These settings can be changed after creating your application by navigating to the application's overview page by
 clicking the `Action` drop-down and selecting `Edit / Delete`.
