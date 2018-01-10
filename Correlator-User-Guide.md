@@ -25,7 +25,7 @@ You will be brought to the _Manage Users_ page. Users can be created, deleted, a
 
 Click _Add Application_ on the team directory to assign an application to your team. This will display
 a popup with various fields to enter. The required fields are:
-option.
+
 `Name` - Name of the application to be displayed in the web interface
 
 `Team` - The team assigned to this application
