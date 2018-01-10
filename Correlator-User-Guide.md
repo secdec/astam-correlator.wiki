@@ -1,3 +1,5 @@
+See the [[Correlator Installation Guide|Correlator Installation Guide]] for information on setting up the ASTAM Correlator for the first time.
+
 ### After installation and starting Tomcat
 Open your browser of choice and navigate to `http://localhost:8080/threadfix`
 (port and endpoint may change depending on your configuration). Your browser will display a a warning screen
