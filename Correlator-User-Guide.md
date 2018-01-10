@@ -123,11 +123,6 @@ are:
 | Adding Manual Findings | https://github.com/denimgroup/threadfix/wiki/Manual-Findings          |                               |
 | SSVL Converter         | https://github.com/denimgroup/threadfix/wiki/SSVL-Converter           | Needs to be built from source |
 | REST Interface         | https://github.com/denimgroup/threadfix/wiki/ThreadFix-REST-Interface |                               |
-| Visual Studio Plugin   | https://github.com/denimgroup/threadfix/wiki/Visual-Studio-IDE-Plugin |                               |
-| Eclipse Plugin         | https://github.com/denimgroup/threadfix/wiki/Eclipse-IDE-Plugin       |                               |
-| Sonar Plugin           | https://github.com/denimgroup/threadfix/wiki/Sonar-Plugin             |                               |
-| OWASP ZAP Plugin       | https://github.com/denimgroup/threadfix/wiki/Zap-Plugin               |                               |
-| Burp Plugin            | https://github.com/denimgroup/threadfix/wiki/Burp-Plugin              |                               |
 
 
 ### Troubleshooting
