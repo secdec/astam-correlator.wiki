@@ -7,6 +7,8 @@ starts up. You need to add the certificate to your list of trusted certificates 
 You will be presented with a sign-in page. The credentials for the built-in admin account are `user` and
 `password`. These should be changed immediately.
 
+---
+
 ### Configure a Team
 
 After signing in you will be asked to add a Team. Before adding an application for scanning, we
@@ -20,6 +22,8 @@ While signed in as an administrator, click the Settings gear in the top right an
 You will be brought to the _Manage Users_ page. Users can be created, deleted, and edited within this page. Click _Create User_ and complete the following form to create a new user.
 
 **All registered users have administrative privileges.**
+
+---
 
 ### Configure an Application
 
