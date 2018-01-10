@@ -126,7 +126,7 @@ are:
 
 
 ### Troubleshooting
-Errors that occur while interfacing with the web interface can be found in the _Errors_ page available to all users.
+Errors that occur while using the web interface can be found in the _Errors_ page available to all users.
 
 While logged in, click the Settings gear in the top right and select _Error Messages_. Error logs output by the ASTAM Correlator can be viewed here.
 
