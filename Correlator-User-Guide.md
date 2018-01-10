@@ -48,7 +48,9 @@ a popup with various fields to enter. The required fields are:
 You can specify the code location on local disk or you can provide the repository to pull the code from. The following behavior can be expected depending on this configuration:
 
 Only defining local code path - The code on that path will be used as the source code for the project. Updating with the latest code requires updating the code at that path.
+
 Only defining repository information - A temporary copy of the repository will be cloned upon save and upon scanning.
+
 Defining local code path _and_ repository - The local code path will be ignored.
 
 Specifying a _local code path_ and _repository type_ (Git, SVN) without repository information will cause the local code path to be used, but the Correlator will attempt to pull the repository upon each scan. Since no remote or credentials are available, the pull will fail after a timeout. This will lengthen scan import times.
