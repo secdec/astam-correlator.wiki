@@ -47,21 +47,19 @@ a popup with various fields to enter. The required fields are:
 
 You can specify the code location on local disk or you can provide the repository to pull the code from. The following behavior can be expected depending on this configuration:
 
-Only defining local code path - The code on that path will be used as the source code for the project. Updating with the latest code requires updating the code at that path.
-
-Only defining repository information - A temporary copy of the repository will be cloned upon save and upon scanning.
-
-Defining local code path _and_ repository - The local code path will be ignored.
+- Only defining local code path - The code on that path will be used as the source code for the project. Updating with the latest code requires updating the code at that path.
+- Only defining repository information - A temporary copy of the repository will be cloned upon save and upon scanning.
+- Defining local code path _and_ repository - The local code path will be ignored.
 
 Specifying a _local code path_ and _repository type_ (Git, SVN) without repository information will cause the local code path to be used, but the Correlator will attempt to pull the repository upon each scan. Since no remote or credentials are available, the pull will fail after a timeout. This will lengthen scan import times.
 
-- `Source Code Repository Type` - Specify the SCM type of your application
-- `Source Code URL` - A link to the remote repository containing your source code. This will automatically be pulled when a scan is uploaded
-- `Source Code Branch` - The branch of the remote repository to pull from. If blank, `master` will always be used
-- `Source Code Revision` - The ID of the commit to use when pulling from the given repository. If blank, the latest commit will always be used
-- `Source Code User Name` - The username to use when authenticating against the remote repository
-- `Source Code Password` - The password to use when authenticating against the remote repository
-- `Source Code Folder` - The path to the copy of the source code on the server running ThreadFix. Repository information can be ignored if a copy is available on the ThreadFix server and this path is defined
+1. `Source Code Repository Type` - Specify the SCM type of your application
+2. `Source Code URL` - A link to the remote repository containing your source code. This will automatically be pulled when a scan is uploaded
+3. `Source Code Branch` - The branch of the remote repository to pull from. If blank, `master` will always be used
+4. `Source Code Revision` - The ID of the commit to use when pulling from the given repository. If blank, the latest commit will always be used
+5. `Source Code User Name` - The username to use when authenticating against the remote repository
+6. `Source Code Password` - The password to use when authenticating against the remote repository
+7. `Source Code Folder` - The path to the copy of the source code on the server running ThreadFix. Repository information can be ignored if a copy is available on the ThreadFix server and this path is defined
 
 #### `Disable Vulnerability Merging` - Prevents the ASTAM Correlator from merging SAST and DAST scans for the given project
 
