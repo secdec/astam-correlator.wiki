@@ -81,7 +81,7 @@ Modify the file `/opt/tomcat/threadfix*/WEB-INF/classes/jdbc.properties` and cha
 
 **WARNING: Starting the Correlator with `hibernate.hbm2ddl.auto=create` will _wipe_ the ThreadFix database and re-import the default configurations.**
 
-#### After Installation
+## After Installation
 
 Once the above steps have been followed and the ASTAM Correlator has completed startup, start Tomcat and navigate to: `http://localhost:8080/threadfix*` where `threadfix*` is the name of the WAR that was copied to Tomcat. The port may be different depending on your configuration.
 
