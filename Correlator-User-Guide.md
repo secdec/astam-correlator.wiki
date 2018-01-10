@@ -54,7 +54,7 @@ You can specify the code location on local disk or you can provide the repositor
 Specifying a _local code path_ and _repository type_ (Git, SVN) without repository information will cause the local code path to be used, but the Correlator will attempt to pull the repository upon each scan. Since no remote or credentials are available, the pull will fail after a timeout. This will lengthen scan import times.
 
 1. `Source Code Repository Type` - Specify the SCM type of your application
-2. `Source Code URL` - A link to the remote repository containing your source code. This will automatically be pulled when a scan is uploaded
+2. `Source Code URL` - A link to the remote repository containing your source code. If `Source Code Repository Type` is set, this will automatically be pulled when a scan is uploaded
 3. `Source Code Branch` - The branch of the remote repository to pull from. If blank, `master` will always be used
 4. `Source Code Revision` - The ID of the commit to use when pulling from the given repository. If blank, the latest commit will always be used
 5. `Source Code User Name` - The username to use when authenticating against the remote repository
