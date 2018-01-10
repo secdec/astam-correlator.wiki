@@ -67,13 +67,13 @@ Specifying a _local code path_ and _repository type_ (Git, SVN) without reposito
 
 #### `Disable Vulnerability Merging` - Prevents the ASTAM Correlator from merging SAST and DAST scans for the given project
 
------
-
 These settings can be changed after creating your application by navigating to the application's overview page by
 clicking the `Action` drop-down and selecting `Edit / Delete`.
 
 Once an application has been added, it should appear on the Teams page listed under the team you
 created in the previous step.
+
+-----
 
 ### Upload Scans
 
