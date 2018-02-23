@@ -18,7 +18,7 @@ Download the appropriate IntelliJ edition and clone the ASTAM Correlator if nece
 Open the IntelliJ startup page by either running a new instance of IntelliJ or closing the currently-opened project using File->Close Project.
 
 1. Click _Import Project_.
-2. Navigate to and select the _threadfix_ folder created when cloning this repository.
+2. Navigate to and select the _astam-correlator_ folder created when cloning this repository.
 3. Select _Import project from external model_ and select the _Maven_ option, if prompted; click Next.
 4. Check the _Search for projects recursively_ option to be _On_, leave the remaining options as-is, click Next.
 5. Check all options except for _enterprise_, click Next.
@@ -29,7 +29,7 @@ Open the IntelliJ startup page by either running a new instance of IntelliJ or c
 IntelliJ will automatically import all Maven dependencies for the ASTAM Correlator. Modules will not be displayed until their dependencies have been loaded. This may take some time.
 
 ### Modify Database Connection Properties
-The Correlator will need credentials to access the ThreadFix database. Modify the file `/<THREADFIX_SRC>/threadfix-main/src/main/resources/jdbc.properties` as necessary. See the [[Correlator Installation Guide|Correlator Installation Guide]] for more information.
+The Correlator will need credentials to access the database. Modify the file `/<ASTAM-CORR.-ROOT>/threadfix-main/src/main/resources/jdbc.properties` as necessary. See the [[Correlator Installation Guide|Correlator Installation Guide]] for more information.
 
 ### Set up the Deploy profile (Web Application)
 
