@@ -28,7 +28,7 @@ Open the IntelliJ startup page by either running a new instance of IntelliJ or c
 
 IntelliJ will automatically import all Maven dependencies for the ASTAM Correlator. Modules will not be displayed until their dependencies have been loaded. This may take some time.
 
-### Modify Database Connection Properties
+### Modify Database Connection Properties (Web Application)
 The Correlator will need credentials to access the database. Modify the file `/<ASTAM-CORR.-ROOT>/threadfix-main/src/main/resources/jdbc.properties` as necessary. See the [[Correlator Installation Guide|Correlator Installation Guide]] for more information.
 
 ### Set up the Deploy profile (Web Application)
