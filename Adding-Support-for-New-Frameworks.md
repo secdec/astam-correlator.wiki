@@ -27,7 +27,7 @@ Use the [[threadfix-cli-endpoints|Attack Surface Endpoint Detection CLI Tool]] p
 
 ## Create the Endpoint and Generator Types
 
-### Create an `Endpoint`
+### Create an `Endpoint` _(Required)_
 Create a class the implements the [`Endpoint`](https://github.com/secdec/astam-correlator/blob/master/threadfix-entities/src/main/java/com/denimgroup/threadfix/data/interfaces/Endpoint.java) interface. For convenience, it is recommended to extend the [`AbstractEndpoint`](https://github.com/secdec/astam-correlator/blob/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/engine/AbstractEndpoint.java) class instead of implementing directly. 'get'/'set' methods can be backed by a field, and more complex methods such as `getUrlPathNodes` and `compareRelevance` can be ignored until the end.
 
 Nontrivial methods to be implemented are described below. These can generally be a no-op or return an empty data object until the necessary data is available.
@@ -48,7 +48,7 @@ This will split an `Endpoint` object into a `List<EndpointPathNode>`, where each
 ##### `getVariants()` _(Optional)_
 This is used to identify endpoints that are aliases ("variants") of another. For example, `/page/` and `/page/index.html` are variants of each other. The shortest endpoint should be used as the primary, and longer endpoints should be added as variants. The `AbstractEndpoint` class provides methods for managing these. It is not necessary to use variants but is recommended for clarity.
 
-### Create an `EndpointGenerator`
+### Create an `EndpointGenerator` _(Required)_
 Create a class that implements the [`EndpointGenerator`](https://github.com/secdec/astam-correlator/blob/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/engine/full/EndpointGenerator.java) interface. Your new class will have a `generateEndpoints` method that returns a list of endpoints.
 
 Your `EndpointGenerator` should have a constructor that accepts a `File`, which will be the root directory of the codebase to be analyzed. Your `EndpointGenerator` will be instantiated with a given file [later in this guide](#2-add-a-reference-for-your-new-endpointgenerator).
@@ -67,21 +67,21 @@ Once your endpoints are generated, they are expected to have the following data:
 
 At this point your `EndpointGenerator` and `Endpoint` are ready to be incorporated into the HAM module. 
 
-### 4. Add JSON Serialization Support for your Endpoint Type _(Optional)_
+### Add JSON Serialization Support for your Endpoint Type _(Optional)_
 The HAM module provides an [`EndpointSerialization` facade](https://github.com/secdec/astam-correlator/blob/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/engine/full/EndpointSerialization.java) that can serialize and deserialize endpoints of any type through JSON. This requires implementing an [`EndpointSerializer`](https://github.com/secdec/astam-correlator/blob/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/engine/EndpointSerializer.java) and updating [`EndpointSerialization.getSerializer`](https://github.com/secdec/astam-correlator/blob/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/engine/full/EndpointSerialization.java#L30) with your new serializer. See other `EndpointSerializer` implementations for reference.
 
-### 5. Create a ParameterParser _(Optional)_
+### Create a ParameterParser _(Optional)_
 A [`ParameterParser`](https://github.com/secdec/astam-correlator/blob/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/engine/parameter/ParameterParser.java) is optional for endpoint detection but required for vulnerability mapping. Implement the `ParameterParser` interface. It contains the [`parse(EndpointQuery)`](https://github.com/secdec/astam-correlator/blob/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/engine/parameter/ParameterParser.java#L36) method, which should return the name of an endpoint parameter that is associated with the file, line number, etc. indicated by the [`EndpointQuery`](https://github.com/secdec/astam-correlator/blob/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/engine/full/EndpointQuery.java) parameter. Your `ParameterParser` should have a constructor that takes a (`ProjectConfig`)[https://github.com/secdec/astam-correlator/blob/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/engine/ProjectConfig.java], which should be used to collect the data necessary to implement `parse(EndpointQuery)`.
 
 After creating your `ParameterParser`, modify [`ParameterParserFactory.getParameterParser(ProjectConfig)`](https://github.com/secdec/astam-correlator/blob/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/engine/parameter/ParameterParserFactory.java#L43) to return your new `ParameterParser` when your framework is detected.
 
 ## Register Your New Types with the HAM Module
 
-### 1. Add a new FrameworkType
+### Add a new FrameworkType _(Required)_
 
 Add an entry to the [`FrameworkType` enum](https://github.com/secdec/astam-correlator/blob/master/threadfix-entities/src/main/java/com/denimgroup/threadfix/data/enums/FrameworkType.java) that will be used to identify your new framework. This can be found in the `threadfix-entities` module. You can also modify the `getFrameworkType` method there for convenience, which will map a string to the appropriate framework type.
 
-### 2. Add a reference for your new `EndpointGenerator`
+### Add a reference for your new `EndpointGenerator` _(Required)_
 
 Modify [`EndpointGeneratorFactory.getDatabase`](https://github.com/secdec/astam-correlator/blob/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/engine/full/EndpointDatabaseFactory.java#L151) to return an instance of your `EndpointGenerator`.
 
