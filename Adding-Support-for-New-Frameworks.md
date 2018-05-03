@@ -16,9 +16,9 @@ New types should be created in the [`com.denimgroup.threadfix.framework.impl`](h
 The [JSP](https://github.com/secdec/astam-correlator/tree/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/impl/jsp), [ASP.NET MVC](https://github.com/secdec/astam-correlator/tree/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/impl/dotNet), and [ASP.NET Web Forms](https://github.com/secdec/astam-correlator/tree/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/impl/dotNetWebForm) framework parsers are the simplest and are recommended as a reference.
 
 It is recommended to:
-- Create your [`Endpoint`](#create-an-endpoint) and [`EndpointGenerator`](#create-an-endpointgenerator) types without implementing yet
-- [Create a `FrameworkType`](#add-a-new-frameworktype)
-- [Register your `FrameworkType`](#add-a-reference-for-your-new-endpointgenerator)
+- Create your [`Endpoint`](#create-an-endpoint-required) and [`EndpointGenerator`](#create-an-endpointgenerator-required) types without implementing yet
+- [Create a `FrameworkType`](#add-a-new-frameworktype-required)
+- [Register your `FrameworkType`](#add-a-reference-for-your-new-endpointgenerator-required)
 
 This will allow you to run your `EndpointGenerator` through the HAM API for testing.
 
@@ -85,7 +85,7 @@ Add an entry to the [`FrameworkType` enum](https://github.com/secdec/astam-corre
 
 Modify [`EndpointGeneratorFactory.getDatabase`](https://github.com/secdec/astam-correlator/blob/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/engine/full/EndpointDatabaseFactory.java#L151) to return an instance of your `EndpointGenerator`.
 
-### 3. Add detection for your new FrameworkType _(Optional)_
+### Add detection for your new FrameworkType _(Optional)_
 
 Implement a [`FrameworkChecker`](https://github.com/secdec/astam-correlator/blob/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/engine/framework/FrameworkChecker.java) that will be used to auto-detect the framework type of a project. Your `FrameworkChecker` will be ran if the user provides `FrameworkType.DETECT` to the `EndpointGeneratorFactory`.
 
