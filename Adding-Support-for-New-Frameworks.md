@@ -51,7 +51,7 @@ This is used to identify endpoints that are aliases ("variants") of another. For
 ### Create an `EndpointGenerator` _(Required)_
 Create a class that implements the [`EndpointGenerator`](https://github.com/secdec/astam-correlator/blob/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/engine/full/EndpointGenerator.java) interface. Your new class will have a `generateEndpoints` method that returns a list of endpoints.
 
-Your `EndpointGenerator` should have a constructor that accepts a `File`, which will be the root directory of the codebase to be analyzed. Your `EndpointGenerator` will be instantiated with a given file [later in this guide](#2-add-a-reference-for-your-new-endpointgenerator).
+Your `EndpointGenerator` should have a constructor that accepts a `File`, which will be the root directory of the codebase to be analyzed. Your `EndpointGenerator` will be instantiated with a given file [later in this guide](#add-a-reference-for-your-new-endpointgenerator-required).
 
 Typically, an `EndpointGenerator` will gather the set of language-specific files to be parsed, as well as relevant configuration files if necessary. Current implementations make use of a state machine for parsing that accepts tokens. These are implemented using the `EventBasedTokenizer` interface, and ran using the `EventBasedTokenizerRunner` utility class.
 
