@@ -1,5 +1,3 @@
-# Attack Surface Endpoint Detection CLI Tool
-
 The [`threadfix-cli-endpoints`](https://github.com/secdec/astam-correlator/tree/master/threadfix-cli-endpoints) module is a command-line tool that takes in a folder location and outputs the set of endpoints detected within that codebase. [It uses the `threadfix-ham` module to generate these endpoints.](https://github.com/secdec/astam-correlator/blob/master/threadfix-cli-endpoints/src/com/denimgroup/threadfix/cli/endpoints/EndpointMain.java#L268)
 
 The tool writes all output to the terminal. Capturing the output to a file can be done through piping as appropriate for your operating system.
