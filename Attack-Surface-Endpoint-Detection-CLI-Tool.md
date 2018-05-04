@@ -26,6 +26,29 @@ If successful, you should see various output regarding endpoints declared in the
     Generated 50 total parameters
     To enable logging include the -debug argument
 
+The output includes various debug information at the end of a scan for validation. This typically looks like:
+
+    Got an absolute file path when a relative path was expected instead, for: GET,/^(?P<i18>[\w\-_]+)/^admin/^mypageextension/$,{}
+    Failed to validate serialization for at least one of these endpoints
+    251 endpoints were missing code start line
+    251 endpoints were missing code end line
+    0 endpoints had the same code start and end line
+    Generated 38 parameters
+    - 38/38 have their data type
+    - 0/38 have a list of accepted values
+    - 0/38 have their parameter type
+    --- UNKNOWN: 38
+
+Endpoints without a line range will have their start and end lines set to `-1`. Parameters are associated with a name, data type, and parameter type, which are summarized at the end. The parameter types are:
+
+- `UNKNOWN` - The parameter type could not be detected
+- `QUERY_STRING` - A parameter stored in the URL of the request ie `/index.php?query=value`
+- `FORM_DATA` - Any form-type data. Can also be used to store the body of a request
+- `PARAMETRIC_ENDPOINT` - A parameter embedded in the URL, ie `/books/{bookId}/order`
+- `SESSION` - A parameter stored as session data
+- `COOKIE` - A parameter stored as a cookie
+- `FILES` - A parameter for file uploads
+
 ## Options
     <folder-path>
 Runs endpoint detection on code location in the given folder path. _(Required)_
