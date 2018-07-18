@@ -9,7 +9,7 @@ Not all methods and steps need to be implemented or followed. Some sections are 
 When adding support for a new framework, most work will be done within the [`threadfix-ham` module](https://github.com/secdec/astam-correlator/tree/master/threadfix-ham).
 
 ## Getting Set Up
-Follow the [[Build Guide|Building-and-Running-From-Source]] to prepare your development environment. If vulnerability mapping is unneeded, the web and database configuration steps can be skipped - use the [[HAM CLI tool|Attack Surface Endpoint Detection CLI Tool]] for testing.
+Follow the [[Build Guide|Building-and-Running-From-Source]] to prepare your development environment. If vulnerability mapping is unneeded, the web and database configuration steps can be skipped - use the [[HAM CLI tool|Attack Surface Endpoint Detection CLI Tool]] for testing. (See the [Testing](#Testing) section below for details.)
 
 Using a new endpoint generator requires some wireup before it can be used within the HAM module. When testing, you can instantiate your classes directly, or you can follow the configuration steps to have the HAM module recognize your endpoint generator. For the latter, create your `Endpoint` and `EndpointGenerator` types as described, and follow the steps listed below to register your `EndpointGenerator`.
 
@@ -25,7 +25,15 @@ It is recommended to:
 This will allow you to run your `EndpointGenerator` through the HAM API for testing.
 
 ### Testing
-Use the [[threadfix-cli-endpoints|Attack Surface Endpoint Detection CLI Tool]] project for testing. It builds an executable JAR that will run endpoint detection on a given directory.
+Use the [[threadfix-cli-endpoints|Attack Surface Endpoint Detection CLI Tool]] project for easy and robust testing.
+
+Clone the repository to any folder, preferably the same one containing the `astam-correlator` project. Modify `pom.xml` in the `astam-correlator` and add `<module>.../attack-surface-detector-cli</module>` in the `<modules>` section. Replace `...` with a relative path to the cloned `attack-surface-detector-cli` repository.
+
+Change the version of the `astam-correlator` modules and reflect this change in the `attack-surface-detector-cli` dependencies to ensure that the CLI tool uses your custom build of the `astam-correlator` modules. The process of changing the version can be simplified by running the command `mvn versions:set -DnewVersion=<new-version>` in the `astam-correlator` repository, before adding the `attack-surface-detector-cli` module as a reference. If the current release version is `1.0.0`, the recommended new version would be `1.0.1-SNAPSHOT`.
+
+Once these steps are completed, run `mvn clean package` in the `astam-correlator` repository to build the `attack-surface-detector-cli` utility with your custom changes. If developing in an IDE, it should update its project structure after changing the `astam-correlator` `pom.xml`; add a JAR Application target using `com.denimgroup.threadfix.cli.endpoints.EndpointMain` as the main class.
+
+This process will build an executable JAR in the `attack-surface-detector-cli/target` directory that will run endpoint detection on a given directory. 
 
 The tool will output various validation info once complete, such as how many parameters were created, how many parameters are missing their data type, etc. ***The tool will emit errors if JSON parsing is not implemented; [implement JSON parsing (fairly straightforward)](#add-json-serialization-support-for-your-endpoint-type-optional) or comment out this block while testing.***
 
