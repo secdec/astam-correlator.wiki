@@ -9,7 +9,7 @@ Not all methods and steps need to be implemented or followed. Some sections are 
 When adding support for a new framework, most work will be done within the [`threadfix-ham` module](https://github.com/secdec/astam-correlator/tree/master/threadfix-ham).
 
 ## Getting Set Up
-Follow the [[Build Guide|Building-and-Running-From-Source]] to prepare your development environment. If vulnerability mapping is unneeded, the web and database configuration steps can be skipped - use the [[HAM CLI tool|Attack Surface Endpoint Detection CLI Tool]] for testing. (See the [Testing](#Testing) section below for details.)
+Follow the [[Build Guide|Building-and-Running-From-Source]] to prepare your development environment. If vulnerability mapping is unneeded, the web and database configuration steps can be skipped - use the [[HAM CLI tool|Attack Surface Endpoint Detection CLI Tool]] for testing. (See the [Testing](#testing) section below for details.)
 
 Using a new endpoint generator requires some wireup before it can be used within the HAM module. When testing, you can instantiate your classes directly, or you can follow the configuration steps to have the HAM module recognize your endpoint generator. For the latter, create your `Endpoint` and `EndpointGenerator` types as described, and follow the steps listed below to register your `EndpointGenerator`.
 
