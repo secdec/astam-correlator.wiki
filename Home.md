@@ -5,3 +5,4 @@ The ASTAM Correlator Wiki provides:
 - [[Correlator User Guide|Correlator User Guide]]
 - [[Adding Support for New Frameworks|Adding Support for New Frameworks]]
 - [[Attack Surface Endpoint Detection CLI Tool|Attack Surface Endpoint Detection CLI Tool]]
+- [[Using the HAM Endpoint Detection API|Using the HAM Endpoint Detection API]]
