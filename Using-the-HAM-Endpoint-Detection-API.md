@@ -28,6 +28,13 @@ The HAM module API consists of 3 main classes:
 - `FrameworkCalculator` - Detects the possible framework types within a codebase
 - `Endpoint` - A framework-specific Endpoint that contains all available data for a detected endpoint
 
+## Example
+
+    File sourceCodeFolderPath = new File("/my/source");
+    // Change SPRING_MVC as appropriate, or remove the FrameworkType to use auto-detection.
+    EndpointDatabase database = EndpointDatabaseFactory(sourceCodeFolderPath, FrameworkType.SPRING_MVC);
+    List<Endpoint> parsedEndpoints = database.generateEndpoints();
+
 ### Creating an EndpointDatabase
 
 An `EndpointDatabase` can be made using `EndpointDatabaseFactory.getDatabase(..)`. This accepts a `File` for the folder containing source code, and optionally a `FrameworkType` that the source code should be parsed as. If the `FrameworkType` is not provided, a best-guess will be made based on the contents of the source code. The `getDatabase` method will return `null` if no framework could be detected.
