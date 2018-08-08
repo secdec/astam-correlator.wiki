@@ -30,6 +30,12 @@ The HAM module API consists of 3 main classes:
 
 ## Example
 
+    import com.denimgroup.threadfix.framework.engine.full.EndpointDatabase;
+    import com.denimgroup.threadfix.framework.engine.full.EndpointDatabaseFactory;
+    import com.denimgroup.threadfix.data.interfaces.Endpoint;
+
+    ...
+
     File sourceCodeFolderPath = new File("/my/source");
     // Change SPRING_MVC as appropriate, or remove the FrameworkType to use auto-detection.
     EndpointDatabase database = EndpointDatabaseFactory(sourceCodeFolderPath, FrameworkType.SPRING_MVC);
