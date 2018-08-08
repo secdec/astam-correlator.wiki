@@ -1,1 +1,101 @@
-TODO
+The Endpoint Detection Feature of the ASTAM Correlator is available as a Maven dependency on the ASTAM HAM module. This library allows you to detect endpoints in source code for any of the supported frameworks listed on the projects `README.md`.
+
+## Adding Maven dependencies
+
+Add the following to your `pom.xml` 
+
+    <dependency>
+        <groupId>com.github.secdec.astam-correlator</groupId>
+        <artifactId>master-pom</artifactId>
+        <version>1.2.16.1</version>
+    </dependency>
+    <dependency>
+        <groupId>com.github.secdec.astam-correlator</groupId>
+        <artifactId>threadfix-entities</artifactId>
+        <version>1.2.16.1</version>
+    </dependency>
+    <dependency>
+        <groupId>com.github.secdec.astam-correlator</groupId>
+        <artifactId>threadfix-ham</artifactId>
+        <version>1.2.16.1</version>
+    </dependency>
+
+## Overview
+
+The HAM module API consists of 3 main classes:
+
+- `EndpointDatabase` - Generates and contains the framework-specific set of detected `Endpoints` within a codebase
+- `FrameworkCalculator` - Detects the possible framework types within a codebase
+- `Endpoint` - A framework-specific Endpoint that contains all available data for a detected endpoint
+
+### Creating an EndpointDatabase
+
+An `EndpointDatabase` can be made using `EndpointDatabaseFactory.getDatabase(..)`. This accepts a `File` for the folder containing source code, and optionally a `FrameworkType` that the source code should be parsed as. If the `FrameworkType` is not provided, a best-guess will be made based on the contents of the source code. The `getDatabase` method will return `null` if no framework could be detected.
+
+### Parsing Multiple Frameworks
+
+Each `EndpointDatabase` instance contains endpoints for one specific `FrameworkType`. For projects that using multiple frameworks, the `FrameworkCalculator` can be manually invoked to collect all possible frameworks used in the given source code.
+
+Invoke `FrameworkCalculator.getTypes(file)` to get a `List<FrameworkType>`. Iterate over these framework types and invoke `EndpointDatabaseFactory.getDatabase(file,frameworkType)` to get all possible `EndpointDatabases` for the given source code.
+
+### Generating Endpoints
+
+Once an `EndpointDatabase` is available, call `myEndpointDatabase.generateEndpoints()` to get a `List<Endpoint>`.
+
+#### Endpoint Data
+
+Endpoints contain the following data:
+
+- Source file (`getFilePath`)
+- Endpoint path (`getUrlPath`)
+- Endpoint path structure (`getUrlPathNodes`)
+- HTTP method (`getHttpMethod`)
+- Start and end line number (-1 if unavailable) (`getStarting/EndingLineNumber`)
+- Parameters (`getParameters`)
+- Variants (`getVariants`)
+
+Some of these data are described below.
+
+##### Variants
+
+A given endpoint may have multiple possible representations. For example `/` and `/index.html` represent the same `Endpoint`, but have different URL paths. The shortest `Endpoint` is chosen to be the canonical version, and other `Endpoints` are added to the canonical endpoint as its variants. In this example, `/` would be a returned endpoint, and the `/index.html` endpoint would be available as one of its variants.
+
+Variants contain data duplicated from the canonical version.
+
+A set of endpoints can be collapsed to a list containing canonical and variant endpoints using `EndpointUtil.flattenWithVariants(endpointsCollection)`.
+
+#### Endpoint Parameters
+
+Parameters are available as a `Map<String, RouteParameter>`, where the parameter name is the key and details of the parameter are the value.
+
+A `RouteParameter` contains the following information:
+
+- Name (`getName`) - The name of the parameter, same as the `Map`'s key
+- Data type (`getDataType`) - A primitive representation of the parameter's data type, such as `String`, `Integer`, and `DateTime`. Parameters with an undetected or unknown data type may be set to `null` or `String`
+- Parameter type (`getParamType`) - The way the parameter is used in an HTTP request, such as `QUERY_STRING`, `FORM_DATA`, COOKIE`, and so on. Parameters with an unknown type will be assigned to `UNKNOWN`
+- Accepted values (`getAcceptedValues`) - The set of accepted values for this parameter, if available
+- Data type source (`getDataTypeSource`) - The original string used to determine the Data type for the parameter
+
+#### Endpoint Features
+
+The `Endpoint` interface provides various methods for matching `Endpoint` objects with a given URL.
+
+##### Relevancy
+
+A general measure of relevancy is provided through `myEndpoint.compareRelevance(urlString)`, which returns _an integer score to be compared against other endpoints._ Any value greater than 0 may be considered relevant. This is a broad comparison, such that the endpoint `/foo` will have relevance with `/foo/bar/baz`. An endpoint representing `/foo/bar` will have a higher relevance than the `/foo` endpoint.
+
+A simpler relevancy check is through `myEndpoint.isRelevant(urlString, strictness)`, which returns `true` or `false` depending on `strictness`. Strictness can be defined as `EndpointRelevanceStrictness.STRICT` or `EndpointRelevanceStrictness.LOOSE`. A `LOOSE` comparison defers to `compareRelevance(urlString)` and returns `true` if the relevance is greater than 0. A `STRICT` comparison will only return `true` if the endpoint is a perfect match.
+
+### JSON Serialization
+
+Each `Endpoint` implementation is specific to the framework that generated it, and accessing the data in an `Endpoint` depends on its implementation. For this reason, `Endpoints` should be serialized and deserialized between their typed representations.
+
+`Endpoints` can be generically serialized using the `EndpointSerialization` class. They can be serialized individually or as a collection. Returned JSON objects are wrappers around the serialized endpoints, containing the framework type of the endpoint. Endpoints should be serialized and deserialized by using `EndpointSerialization.serialize[All]` and `EndpointSerialization.deserialize[All]`, respectively.
+
+## Utilities
+
+### Generic Matching
+
+A URL can be compared to a set of endpoints to determine whether any endpoint perfectly matches the given URL. It does not return the specific endpoint that matches.
+
+Create an `EndpointStructure` instance and add endpoints via `acceptEndpointPath`, `acceptEndpoint`, and `acceptAllEndpoints`. Check for matching by calling `matchesUrlPath`.
