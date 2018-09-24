@@ -7,12 +7,12 @@ Add the following to your `pom.xml`
     <dependency>
         <groupId>com.github.secdec.astam-correlator</groupId>
         <artifactId>threadfix-entities</artifactId>
-        <version>1.2.18</version>
+        <version>1.3.0</version>
     </dependency>
     <dependency>
         <groupId>com.github.secdec.astam-correlator</groupId>
         <artifactId>threadfix-ham</artifactId>
-        <version>1.2.18</version>
+        <version>1.3.0</version>
     </dependency>
 
 ## Overview
