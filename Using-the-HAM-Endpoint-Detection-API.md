@@ -96,13 +96,13 @@ A simpler relevancy check is through `myEndpoint.isRelevant(urlString, strictnes
 
 ### JSON Serialization
 
-There are two available formats for JSON serialization - _Info_ and _Full_. _Info_ serialization will output all endpoints in the same format, making the data easier to parse but removing the ability to deserialize into the original Endpoint types. _Full_ serialization will output endpoints in a format unique to its framework type, and can be deserialized to its original Endpoint type at the cost of file size and parsing difficulty. _Info_ serialization may be used to generically import endpoints, whereas _Full_ serialization may be used to take advantage of HAM capabilities such as URL matching.
+There are two available formats for JSON serialization - _Info_ and _Full_. _Info_ serialization will output all endpoints in the same format, making the data easier to parse but removing the ability to deserialize into the original Endpoint types. _Full_ serialization will output endpoints in a format unique to their framework type, and can be deserialized to their original Endpoint types at the cost of file size and parsing difficulty. _Info_ serialization may be used to generically import endpoints, whereas _Full_ serialization may be used to take advantage of HAM capabilities such as URL matching.
 
-**Note that neither of these approaches will serialize or deserialize endpoint variants. To serialize these endpoints, use the [`EndpointUtil.flattenWithVariants`](https://github.com/secdec/astam-correlator/blob/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/util/EndpointUtil.java#L20) utility method to get a full list of endpoints including variants.**
+**Note that neither of these approaches will serialize or deserialize endpoint variants. Variants are ignored. To serialize variant endpoints, use the [`EndpointUtil.flattenWithVariants`](https://github.com/secdec/astam-correlator/blob/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/util/EndpointUtil.java#L20) utility method to get a full list of endpoints including variants before serializing.**
 
 #### Info Serialization
 
-_Info_ serialization involves converting all `Endpoint` objects to an [`Endpoint.Info`](https://github.com/secdec/astam-correlator/blob/master/threadfix-entities/src/main/java/com/denimgroup/threadfix/data/interfaces/Endpoint.java#L91) object, and manually serializing those objects using the JSON library of your choice. Any `Endpoint` can be converted to an `Endpoint.Info` by using [`Endpoint.Info.fromEndpoint(...)`](https://github.com/secdec/astam-correlator/blob/master/threadfix-entities/src/main/java/com/denimgroup/threadfix/data/interfaces/Endpoint.java#L99).
+_Info_ serialization involves converting all `Endpoint` objects to [`Endpoint.Info`](https://github.com/secdec/astam-correlator/blob/master/threadfix-entities/src/main/java/com/denimgroup/threadfix/data/interfaces/Endpoint.java#L91) objects, and manually serializing those objects using the JSON library of your choice. Any `Endpoint` can be converted to an `Endpoint.Info` by using [`Endpoint.Info.fromEndpoint(...)`](https://github.com/secdec/astam-correlator/blob/master/threadfix-entities/src/main/java/com/denimgroup/threadfix/data/interfaces/Endpoint.java#L99).
 
 Endpoints in this format include:
 
