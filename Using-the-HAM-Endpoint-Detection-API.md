@@ -80,7 +80,7 @@ A `RouteParameter` contains the following information:
 
 - Name (`getName`) - The name of the parameter, same as the `Map`'s key
 - Data type (`getDataType`) - A primitive representation of the parameter's data type, such as `String`, `Integer`, and `DateTime`. Parameters with an undetected or unknown data type may be set to `null` or `String`
-- Parameter type (`getParamType`) - The way the parameter is used in an HTTP request, such as `QUERY_STRING`, `FORM_DATA`, COOKIE`, and so on. Parameters with an unknown type will be assigned to `UNKNOWN`
+- Parameter type (`getParamType`) - The way the parameter is used in an HTTP request, such as `QUERY_STRING`, `FORM_DATA`, `COOKIE`, and so on. Parameters with an unknown type will be assigned to `UNKNOWN`
 - Accepted values (`getAcceptedValues`) - The set of accepted values for this parameter, if available
 - Data type source (`getDataTypeSource`) - The original string used to determine the Data type for the parameter
 
