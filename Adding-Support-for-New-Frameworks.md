@@ -15,7 +15,7 @@ Using a new endpoint generator requires some wireup before it can be used within
 
 New types should be created in the [`com.denimgroup.threadfix.framework.impl`](https://github.com/secdec/astam-correlator/tree/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/impl) package, under a sub-package named appropriately for your framework.
 
-The [JSP](https://github.com/secdec/astam-correlator/tree/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/impl/jsp), [ASP.NET MVC](https://github.com/secdec/astam-correlator/tree/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/impl/dotNet), and [ASP.NET Web Forms](https://github.com/secdec/astam-correlator/tree/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/impl/dotNetWebForm) framework parsers are the simplest and are recommended as a reference.
+The [JSP](https://github.com/secdec/astam-correlator/tree/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/impl/jsp) and [ASP.NET Web Forms](https://github.com/secdec/astam-correlator/tree/master/threadfix-ham/src/main/java/com/denimgroup/threadfix/framework/impl/dotNetWebForm) framework parsers are the simplest and are recommended as a reference.
 
 It is recommended to:
 - Create your [`Endpoint`](#create-an-endpoint-required) and [`EndpointGenerator`](#create-an-endpointgenerator-required) types without implementing yet
